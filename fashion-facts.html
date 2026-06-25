@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Fashion Facts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 50px 40px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .fact-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            border-left: 5px solid #667eea;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fact-text {
+            font-size: 1.3em;
+            color: #333;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .fact-counter {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Fashion Facts ✨</h1>
+        <div class="fact-box">
+            <p class="fact-text" id="factText">Click the button to discover a fashion fact!</p>
+        </div>
+        <button onclick="displayRandomFact()">Get Random Fact</button>
+        <p class="fact-counter" id="counter"></p>
+    </div>
+
+    <script>
+        const fashionFacts = [
+            "The high heel was originally designed for men in the 17th century, particularly for horse riding.",
+            "Marilyn Monroe wore a size 8-10, which would be considered average by today's standards.",
+            "The zipper wasn't widely used in fashion until the 1930s.",
+            "Jeans were originally designed as durable work pants for miners during the Gold Rush.",
+            "The world's most expensive dress ever sold was a $12 million custom-made creation by Nikos Stathopoulos.",
+            "Fashion weeks began in Italy in 1958, and later moved to Paris and Milan.",
+            "The average person only wears about 20% of their wardrobe regularly.",
+            "The color black became fashionable in Europe thanks to Queen Victoria's mourning period.",
+            "Socks are the most commonly shoplifted item in fashion retail.",
+            "The little black dress was popularized by Coco Chanel in the 1920s and 1930s.",
+            "Pantyhose were invented in 1959, a year after the miniskirt became popular.",
+            "The pencil skirt was popularized during World War II to conserve fabric.",
+            "Stiletto heels were forbidden in some public buildings in Tokyo due to concerns about floor damage.",
+            "The concept of 'white' wedding dresses only became popular after Queen Victoria wore one in 1840.",
+            "Cowboy boots were originally designed for functionality while riding horses, not fashion.",
+            "The bikini was named after Bikini Atoll, the site of atomic bomb testing in 1946.",
+            "High fashion models are typically 5'10\" or taller, a standard established in the 1950s.",
+            "The average bra size has increased by 2 cup sizes since the 1950s.",
+            "Leather jackets became popular thanks to James Dean in the 1955 film 'Rebel Without a Cause.'",
+            "The modern necktie evolved from colorful scarves worn by Croatian soldiers in the 17th century.",
+            "Chanel No. 5 perfume was the first fragrance to use synthetic molecules in its composition.",
+            "The hoodie was originally invented as functional workwear for New York dock workers in the 1930s.",
+            "Sunglasses were originally designed to help judges conceal their expressions in court.",
+            "The T-shirt didn't become a fashion staple until James Dean wore one in 'Rebel Without a Cause.'",
+            "Denim was originally dyed with indigo, which is why it fades with age."
+        ];
+
+        let factsShown = 0;
+
+        function displayRandomFact() {
+            const randomIndex = Math.floor(Math.random() * fashionFacts.length);
+            const fact = fashionFacts[randomIndex];
+            
+            const factElement = document.getElementById('factText');
+            factElement.style.opacity = '0';
+            
+            setTimeout(() => {
+                factElement.textContent = fact;
+                factElement.style.transition = 'opacity 0.5s ease-in';
+                factElement.style.opacity = '1';
+            }, 300);
+
+            factsShown++;
+            document.getElementById('counter').textContent = `Facts discovered: ${factsShown}`;
+        }
+
+        // Display a fact on page load
+        window.addEventListener('load', displayRandomFact);
+    </script>
+</body>
+</html>
